@@ -1,0 +1,4 @@
+flask>=3.0
+pywebview>=5.0
+httpx>=0.28
+anyio>=4.0

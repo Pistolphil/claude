@@ -1,0 +1,12 @@
+{
+  "TARGET_URL": "https://staging.example.com/api/signup",
+  "TARGET_METHOD": "POST",
+  "TARGET_HEADERS": {
+    "X-Test-Token": "<set-me>",
+    "Content-Type": "application/json"
+  },
+  "TARGET_BODY_TEMPLATE": {
+    "email": "{{email}}",
+    "password": "{{password}}"
+  }
+}

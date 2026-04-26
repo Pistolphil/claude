@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Signup Tester</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Signup Flow Tester</h1>
+    <nav id="tabs">
+      <button data-tab="tasks" class="tab active">Tasks</button>
+      <button data-tab="emails" class="tab">Emails</button>
+      <button data-tab="proxies" class="tab">Proxies</button>
+      <button data-tab="settings" class="tab">Settings</button>
+    </nav>
+    <div id="target-banner" class="target-banner"></div>
+  </header>
+
+  <main>
+    <section id="view-tasks" class="view active">
+      <div class="row">
+        <button id="start-btn" class="primary">Start run</button>
+        <button id="stop-btn" class="danger" disabled>Stop</button>
+        <button id="clear-log-btn">Clear log</button>
+        <span id="counters" class="counters"></span>
+      </div>
+      <div id="run-banner" class="banner"></div>
+      <table class="log">
+        <thead>
+          <tr>
+            <th>Time</th><th>Email</th><th>Proxy</th><th>Status</th><th>Outcome</th><th>ms</th>
+          </tr>
+        </thead>
+        <tbody id="log-body"></tbody>
+      </table>
+      <p id="log-empty" class="muted">No events yet.</p>
+    </section>
+
+    <section id="view-emails" class="view">
+      <p class="muted">Paste one email per line. Hard cap: only the first 100 enabled emails will run.</p>
+      <textarea id="emails-paste" rows="6" placeholder="alice@example.com&#10;bob@example.com"></textarea>
+      <div class="row">
+        <button id="emails-import">Import</button>
+        <button id="emails-clear" class="danger">Clear list</button>
+        <span id="emails-count" class="counters"></span>
+      </div>
+      <table class="list">
+        <thead><tr><th>On</th><th>Email</th><th></th></tr></thead>
+        <tbody id="emails-body"></tbody>
+      </table>
+    </section>
+
+    <section id="view-proxies" class="view">
+      <p class="muted">Paste one proxy per line. Forms: <code>host:port</code>, <code>host:port:user:pass</code>, or full URL (<code>http://</code>, <code>https://</code>, <code>socks5://</code>).</p>
+      <textarea id="proxies-paste" rows="6" placeholder="1.2.3.4:8080&#10;http://user:pass@1.2.3.4:8080"></textarea>
+      <div class="row">
+        <button id="proxies-import">Import</button>
+        <button id="proxies-clear" class="danger">Clear list</button>
+        <span id="proxies-count" class="counters"></span>
+      </div>
+      <ul id="proxies-invalid" class="invalid-list"></ul>
+      <table class="list">
+        <thead><tr><th>Proxy</th><th>Status</th><th></th></tr></thead>
+        <tbody id="proxies-body"></tbody>
+      </table>
+    </section>
+
+    <section id="view-settings" class="view">
+      <h2>Discord webhook</h2>
+      <label>Webhook URL
+        <input id="discord-url" type="text" placeholder="https://discord.com/api/webhooks/..." autocomplete="off" />
+      </label>
+      <div class="row">
+        <button id="discord-save">Save</button>
+        <button id="discord-test">Test</button>
+        <span id="discord-result" class="muted"></span>
+      </div>
+
+      <h2>Authorization</h2>
+      <p class="muted">This tool drives signup attempts at scale. You must have written authorization from the operator of the target service before any run can start.</p>
+      <label class="checkbox">
+        <input id="consent-accepted" type="checkbox" />
+        I have written authorization to test the configured target endpoint.
+      </label>
+      <label>Authorization reference (ticket / contract)
+        <input id="consent-ref" type="text" placeholder="AUTH-1234" autocomplete="off" />
+      </label>
+      <div class="row">
+        <button id="consent-save">Save</button>
+        <span id="consent-status" class="muted"></span>
+      </div>
+
+      <h2>Target</h2>
+      <p>Endpoint (read-only, set in <code>config.json</code>):</p>
+      <pre id="target-display" class="readonly">loading…</pre>
+
+      <h2>Throughput limits</h2>
+      <p class="muted">Hard-coded in v1: <strong>max 2 concurrent</strong> · <strong>1 req/sec/proxy</strong> · <strong>max 100 emails/run</strong>.</p>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+  <script src="/static/emails.js"></script>
+  <script src="/static/proxies.js"></script>
+  <script src="/static/tasks.js"></script>
+  <script src="/static/settings.js"></script>
+  <script>App.init();</script>
+</body>
+</html>
